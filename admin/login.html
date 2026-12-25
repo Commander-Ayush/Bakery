@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crème &amp; Crumb — Owner Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cocoa-950: #241816;
+      --cocoa-900: #2f201d;
+      --cocoa-800: #3d2a26;
+      --rose-accent: #b86b77;
+      --rose-hover: #9f5561;
+      --rose-soft: #f4d8dc;
+      --butter-soft: #fbf0cc;
+      --cream-50: #fdfbf7;
+      --cream-100: #faf3f0;
+      --ink-900: #342622;
+      --ink-600: #6b5650;
+      --ink-400: #96817b;
+      --line: rgba(52, 38, 34, 0.12);
+      --radius: 12px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; width: 100%; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream-50);
+      color: var(--ink-900);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Left editorial brand panel (inspired by SecureVista split login) */
+    .panel-left {
+      position: relative;
+      background: linear-gradient(155deg, var(--cocoa-950) 0%, var(--cocoa-800) 58%, #6e4148 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 52px 60px;
+      color: #fdfbf7;
+    }
+
+    .stripes {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        118deg,
+        rgba(244, 216, 220, 0.04) 0px,
+        rgba(244, 216, 220, 0.04) 46px,
+        rgba(0, 0, 0, 0.06) 46px,
+        rgba(0, 0, 0, 0.06) 92px
+      );
+      opacity: 0;
+      animation: fadeStripes 1.1s var(--ease) 0.15s forwards;
+    }
+
+    .shimmer-line {
+      position: absolute;
+      top: 0;
+      left: -12%;
+      width: 12%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(251, 240, 204, 0.14), transparent);
+      animation: sweep 1.35s var(--ease) 0.08s forwards;
+    }
+
+    @keyframes sweep { to { left: 112%; } }
+    @keyframes fadeStripes { to { opacity: 1; } }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: riseIn .6s var(--ease) .35s forwards;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-soft), var(--butter-soft));
+      color: var(--rose-accent);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      opacity: 0.85;
+    }
+
+    .panel-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 430px;
+      opacity: 0;
+      animation: riseIn .7s var(--ease) .5s forwards;
+    }
+
+    .panel-eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .panel-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(32px, 3.4vw, 44px);
+      line-height: 1.12;
+      color: #fdfbf7;
+    }
+
+    .panel-heading em {
+      font-style: italic;
+      color: var(--rose-soft);
+    }
+
+    .panel-sub {
+      margin-top: 18px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(253, 251, 247, 0.72);
+      max-width: 380px;
+    }
+
+    .panel-foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 12px;
+      color: rgba(253, 251, 247, 0.56);
+      opacity: 0;
+      animation: riseIn .6s var(--ease) .65s forwards;
+    }
+
+    .panel-foot strong {
+      display: block;
+      color: rgba(253, 251, 247, 0.88);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Right sign-in panel */
+    .panel-right {
+      background: var(--cream-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .form-wrap {
+      width: 100%;
+      max-width: 392px;
+      opacity: 0;
+      animation: riseIn .6s var(--ease) .4s forwards;
+    }
+
+    .mobile-brand {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .form-head { margin-bottom: 28px; }
+
+    .form-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--ink-900);
+      line-height: 1.1;
+    }
+
+    .form-desc {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--ink-600);
+      line-height: 1.55;
+    }
+
+    .demo-hint {
+      background: var(--cream-100);
+      border: 1px solid rgba(184, 107, 119, 0.24);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--ink-600);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .demo-hint strong { color: var(--ink-900); }
+    .demo-hint code {
+      background: #fff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--rose-hover);
+      border: 1px solid var(--line);
+    }
+
+    .error-msg {
+      background: #fbeae9;
+      color: #b3261e;
+      font-size: 13px;
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #f1cfcc;
+    }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-600);
+      margin-bottom: 7px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 0 42px 0 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink-900);
+      transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+    }
+
+    .input-wrap input:focus {
+      outline: none;
+      border-color: var(--rose-accent);
+      box-shadow: 0 0 0 4px rgba(184, 107, 119, 0.14);
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--ink-400);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 4px;
+    }
+
+    .eye-btn:hover { color: var(--ink-900); }
+
+    .submit-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: var(--rose-accent);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(184, 107, 119, 0.28);
+      transition: background-color .2s ease, transform .2s var(--ease), box-shadow .2s ease;
+      margin-top: 6px;
+    }
+
+    .submit-btn:hover {
+      background: var(--rose-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(184, 107, 119, 0.34);
+    }
+
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 22px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-600);
+      text-decoration: none;
+    }
+
+    .back-link:hover { color: var(--rose-accent); }
+
+    @media (max-width: 860px) {
+      .screen { grid-template-columns: 1fr; }
+      .panel-left { display: none; }
+      .mobile-brand { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <section class="panel-left" aria-hidden="true">
+      <div class="stripes"></div>
+      <div class="shimmer-line"></div>
+
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div>
+          <div class="brand-name">Crème &amp; Crumb</div>
+          <span class="brand-sub">Atelier Console</span>
+        </div>
+      </div>
+
+      <div class="panel-copy">
+        <div class="panel-eyebrow">Bakery Operations Suite</div>
+        <h1 class="panel-heading">Morning bakes, custom tiers &amp; orders in <em>one calm space</em>.</h1>
+        <p class="panel-sub">
+          Track incoming Cake Box reservations, update daily cake stock, edit your 4×4 patisserie menu, and keep studio hours fresh in real time.
+        </p>
+      </div>
+
+      <div class="panel-foot">
+        <div>
+          <strong>Willowbrook Atelier</strong>
+          <span>214 Blossom Lane · Local &amp; Nationwide</span>
+        </div>
+        <span>v1.0 · Backend-Ready</span>
+      </div>
+    </section>
+
+    <section class="panel-right">
+      <div class="form-wrap">
+        <div class="mobile-brand">
+          <div class="brand-mark">✦</div>
+          <div>
+            <div class="brand-name" style="color:var(--ink-900)">Crème &amp; Crumb</div>
+            <span class="brand-sub" style="color:var(--rose-accent)">Atelier Console</span>
+          </div>
+        </div>
+
+        <div class="form-head">
+          <div class="form-eyebrow">Owner Access</div>
+          <h2 class="form-title">Welcome back</h2>
+          <p class="form-desc">Sign in to manage orders, cake inventory, daily menu items, and storefront details.</p>
+        </div>
+
+        <div class="error-msg" id="login-error" role="alert"></div>
+
+        <form id="login-form">
+          <div class="field">
+            <label for="username">Owner Email</label>
+            <div class="input-wrap">
+              <input type="email" id="username" placeholder="owner@cremeandcrumb.com" required autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password" />
+              <button type="button" class="eye-btn" onclick="togglePassword()" aria-label="Toggle password visibility" aria-pressed="false">
+                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z" />
+                  <circle cx="12" cy="12" r="3.2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Sign in to Console →</button>
+        </form>
+
+        <a href="../index.html" class="back-link">← Return to Storefront</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/admin-api.js"></script>
+  <script src="js/admin-ui.js"></script>
+</body>
+</html>
